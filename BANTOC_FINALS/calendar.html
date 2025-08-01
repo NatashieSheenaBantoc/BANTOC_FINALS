@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #1d1d1d;
+      color: #fff;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      height: 100vh;
+      background-color: #92a88c;
+    }
+
+    .sidebar {
+      background: white;
+      width: 227px;
+      padding: 2rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      justify-content: space-evenly;
+    }
+
+    .sidebar img {
+      width: 60px;
+      height: 60px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px;
+      color: black;
+      text-align: center;
+    }
+
+    .sidebar-item img {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 4px;
+    }
+
+    .main {
+      flex: 1;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0 1rem;
+    }
+
+    .top-bar i img {
+      width: 28px;
+    }
+
+    .content-area {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      height: 654px;
+      margin-top: 2rem;
+    }
+
+    .calendar-container {
+      background-color: #f6f6f6;
+      border-radius: 16px;
+      padding: 1rem;
+      width: 854px;
+      height: 654px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .calendar-container h2 {
+      text-align: center;
+      color: black;
+      margin-bottom: 1rem;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 20px;
+      color: black;
+      text-align: center;
+    }
+
+    .calendar-grid div {
+      padding: 10px ;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    .calendar-grid .today {
+      background-color: #cbd5c0;
+    }
+
+    .rightbar {
+      width: 447px;
+      height: 654px;
+      background-color: #f6f6f6;
+      border-radius: 16px;
+      padding: 1rem;
+      color: black;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rightbar h3 {
+      margin-bottom: 1rem;
+    }
+
+    .task {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .task-icon {
+      margin-right: 10px;
+      padding-top: 2px;
+    }
+
+    .task-icon img {
+      width: 24px;
+      height: auto;
+    }
+
+    .task-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .task-content .title {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+      }
+
+      .content-area {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        height: auto;
+      }
+
+      .calendar-container,
+      .rightbar {
+        width: 100%;
+        height: auto;
+      }
+
+      .rightbar {
+        margin-top: 1rem;
+      }
+
+      .bottom-nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        background-color: white;
+        padding: 1rem 0;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <img src="./Profile.png" alt="profile" />
+      <div class="sidebar-item">
+        <img src="./home.png" alt="">
+        <span><a href="home.html" style="text-decoration: none; color: black;">Home</a></span>
+      </div>
+      <div class="sidebar-item">
+        <img src="./cal.png" alt="">
+        <span>Calendar</span>
+      </div>
+      <div class="sidebar-item">
+        <img src="./Plus.png" alt="">
+        <span>Add Task</span>
+      </div>
+      <div class="sidebar-item">
+        <img src="./owl.png" alt="">
+        <span>Pet</span>
+      </div>
+      <div class="sidebar-item">
+        <img src="./account.png" alt="">
+        <span><a href="profile.html" style="text-decoration: none; color: black;">Profile</a></span>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="top-bar">
+        <i><img src="./notifications_active (1).png" alt="Notifications"></i>
+      </div>
+
+      <div class="content-area">
+        <div class="calendar-container">
+          <h2>
+            <span>&lt;</span> July 2025 <span>&gt;</span>
+          </h2>
+          <div class="calendar-grid">
+            <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+            <div></div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div>
+            <div>7</div><div>8</div><div>9</div><div class="today">10</div><div>11</div><div>12</div><div>13</div>
+            <div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div>
+            <div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div>
+            <div>28</div><div>29</div><div>30</div><div>31</div><div></div><div></div><div></div>
+          </div>
+        </div>
+
+        <div class="rightbar">
+          <h3>Today</h3>
+
+          <div class="task">
+            <div class="task-icon"><img src="./Check Mark.png" alt="line" /></div>
+            <div class="task-content">
+              <div class="title">Project due tomorrow</div>
+              <div>10:30 AM - 12:00 PM</div>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task-icon"><img src="./Check Mark.png" alt="line" /></div>
+            <div class="task-content">
+              <div class="title">Group Report today</div>
+              <div>1:00 PM - 2:00 PM</div>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task-icon"><img src="./Check Mark.png" alt="line" /></div>
+            <div class="task-content">
+              <div class="title">Study</div>
+              <div>3:00 PM - 4:00 PM</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="sidebar-item">
+        <img src="./home.png" alt="">
+        <span><a href="home.html" style="text-decoration: none; color: black;">Home</a></span>
+      </div>
+      <div class="sidebar-item">
+        <img src="./cal.png" alt="">
+        <span>Calendar</span>
+      </div>
+      <div class="sidebar-item">
+        <img src="./Plus.png" alt="">
+        <span>Add Task</span>
+      </div>
+      <div class="sidebar-item">
+        <img src="./owl.png" alt="">
+        <span>Pet</span>
+      </div>
+      <div class="sidebar-item">
+        <img src="./account.png" alt="">
+        <span><a href="profile.html" style="text-decoration: none; color: black;">Profile</a></span>
+      </div>
+  </div>
+</body>
+</html>

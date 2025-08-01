@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account Mockup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet"/>
+  <link href='https://fonts.googleapis.com/css?family=Itim' rel='stylesheet'>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #a8d5a4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background-color: white;
+      border-radius: 20px;
+  
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .header {
+      text-align: center;
+      padding: 40px 20px 20px;
+    }
+
+    .header img {
+      width: 100px;
+      margin-bottom: 15px;
+    }
+
+    .header h2 {
+      font-size: 28px;
+      font-family: 'itim';
+      color: #4a7c59;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #444;
+    }
+
+    .form-box {
+      background-color: #d5f5d5;
+      padding: 50px 40px;
+      border-top-left-radius: 60px;
+      border-top-right-radius: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mock-input {
+      background-color: #c3e7c3;
+      border: 2px solid #888;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .mock-input img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .signup-btn {
+      background-color: #9DBA9B;
+      border: 2px solid #888;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: default;
+    }
+
+    .footer {
+      text-align: center;
+      margin: 15px 0 30px;
+      font-size: 14px;
+    }
+
+    .footer a {
+      text-decoration: none;
+      color: #4a7c59;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        max-width: 90%;
+      }
+
+      .form-box {
+        padding: 30px 20px;
+        border-top-left-radius: 40px;
+        border-top-right-radius: 40px;
+      }
+
+      .mock-input, .signup-btn {
+        font-size: 14px;
+        padding: 14px;
+      }
+
+      .mock-input img {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="./tasky.png" alt="Tasky Logo" />
+      <h2>Create Account</h2>
+      <p>Hello! let's become more productive</p>
+    </div>
+
+    <div class="form-box">
+      <div class="mock-input">
+        <img src="./Gmail Logo.png" alt="Email Icon" />
+        Enter your Email
+      </div>
+
+      <div class="mock-input">
+        <img src="./Name.png" alt="Username Icon" />
+        Enter your Username
+      </div>
+
+      <div class="mock-input">
+        <img src="./Lock.png" alt="Password Icon" />
+        Enter your Password
+      </div>
+
+      <div class="mock-input">
+        <img src="./Lock.png" alt="Confirm Password Icon" />
+        Confirm Password
+      </div>
+
+      <div class="signup-btn"><a href="Bantoc.html" style="color: black;text-decoration: none ;" >Sign up</a>
+
+      </div>
+
+      <div class="footer">
+      Already have an account? <a href="Bantoc.html">Log in</a>
+    </div>
+    </div>
+
+    
+  </div>
+</body>
+</html>
